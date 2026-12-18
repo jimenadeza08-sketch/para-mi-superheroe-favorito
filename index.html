@@ -3,343 +3,252 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100d25">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Para mi superhéroe favorito</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:white;
- background:#100d25;
- overflow-x:hidden;
-}
-button{font:inherit;cursor:pointer}
-.screen{
- min-height:100vh;
- display:none;
- padding:28px 18px;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
-}
-.screen.active{display:flex}
-#intro{
- background:radial-gradient(circle at 50% 45%,#48226f,#17102e 48%,#080817);
- flex-direction:column;
-}
-.web{
- position:absolute;inset:0;opacity:.22;
- background:
- repeating-radial-gradient(circle at 50% 50%,transparent 0 45px,#b9a5ff 46px 47px,transparent 48px 85px);
- pointer-events:none;
-}
-.intro-content{position:relative;z-index:2;max-width:650px}
-.logo{
- font-size:clamp(34px,9vw,65px);
- font-weight:1000;
- line-height:1.05;
- text-transform:uppercase;
- text-shadow:4px 4px #e52b56,-3px -3px #248bff;
-}
-.subtitle{color:#d9caff;line-height:1.7}
-.portal{
- width:190px;height:240px;margin:28px auto;
- border-radius:50%;
- background:radial-gradient(ellipse,#fff 0%,#8e5cff 13%,#ed2867 35%,#277bff 55%,transparent 72%);
- filter:drop-shadow(0 0 22px #a65cff);
- animation:portal 3s ease-in-out infinite alternate;
-}
-@keyframes portal{
- from{transform:scale(.92) rotate(-5deg)}
- to{transform:scale(1.08) rotate(5deg)}
-}
-.primary{
- border:0;border-radius:30px;padding:15px 28px;
- color:white;font-weight:bold;
- background:linear-gradient(100deg,#e72d58,#743ee8,#247ee9);
- box-shadow:0 6px 25px #7b37df66;
-}
-.secondary{
- border:1px solid #a88de8;background:#21183b;
- color:white;border-radius:25px;padding:12px 20px;
-}
-#password{
- flex-direction:column;
- background:radial-gradient(circle at 50% 20%,#33215e,#100d25 65%);
-}
-.panel{
- width:min(100%,390px);
- padding:25px 20px;border:1px solid #7356a8;
- background:#17132dcc;border-radius:24px;
- box-shadow:0 0 35px #6737b555;
- position:relative;z-index:2;
-}
-h1{font-size:clamp(27px,7vw,40px);margin:8px 0 14px}
-.dots{display:flex;justify-content:center;gap:14px;margin:25px}
-.dot{
- width:17px;height:17px;border-radius:50%;
- border:2px solid #bba6ff;
-}
-.dot.filled{background:#f13a72;box-shadow:0 0 12px #f13a72}
-.keypad{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;max-width:280px;margin:20px auto;
-}
-.key{
- height:57px;border-radius:15px;
- color:white;font-size:22px;font-weight:bold;
- background:linear-gradient(145deg,#34255e,#19162e);
- border:1px solid #8063b9;
-}
-.key:active{transform:scale(.94);background:#713baf}
-.message{min-height:25px;color:#ff91ad;font-size:14px}
-#portal-screen{
- flex-direction:column;
- background:radial-gradient(circle,#35205f,#090917);
-}
-#portal-screen .portal{width:230px;height:290px}
-#explore{
- display:block;
- background:linear-gradient(160deg,#17102d,#101b3b);
- padding-top:45px;
-}
-.header{max-width:750px;margin:0 auto 30px}
-.header p{color:#d2c8ef;line-height:1.6}
-.gifts{
- max-width:760px;margin:25px auto;
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:15px;
-}
-.gift{
- border:1px solid #7356a8;
- border-radius:20px;padding:22px 12px;
- background:linear-gradient(145deg,#30204f,#171a39);
- color:white;min-height:155px;
- box-shadow:0 8px 22px #0004;
-}
-.gift:active{transform:scale(.97)}
-.gift .emoji{font-size:42px;display:block;margin-bottom:12px}
-#detail{
- flex-direction:column;
- background:radial-gradient(circle at 50% 30%,#38205d,#100d25);
-}
-.detail-card{
- max-width:600px;width:100%;padding:28px 22px;
- background:#1c1735;border:1px solid #8062b4;
- border-radius:24px;line-height:1.8;
-}
-.detail-emoji{font-size:70px}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-footer{color:#a99bc9;font-size:12px;margin:35px 0 10px}
+body{margin:0;background:#09051a;color:white;font-family:Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,#ff176b,#792cff,#168cff);color:white;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:10px;border:1px solid #754bba;background:#160e2b;color:white}
+textarea{min-height:130px;resize:vertical}
+.portal{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle,#5420a5 0%,#190d43 42%,#080515 75%)}
+.portal:before{content:"";position:absolute;width:260px;height:260px;border:12px solid #ff36bb;border-radius:50%;box-shadow:0 0 30px #ff36bb,0 0 80px #753cff, inset 0 0 50px #168cff;animation:spin 9s linear infinite}
+.portal>*{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(30px,8vw,52px);text-shadow:0 0 18px #f0c}
+.portal h1{margin-top:260px}
+.small{color:#cbb9ed;line-height:1.6}
+.panel{max-width:760px;margin:auto;padding:22px}
+.card{background:#17102d;border:1px solid #7844b9;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 0 18px #6123a533}
+.hidden{display:none!important}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{flex:1}
+.gift{padding:17px;border-radius:15px;background:linear-gradient(120deg,#26104c,#101c49);border:1px solid #a64cff;margin:12px 0}
+.gift img{max-width:100%;border-radius:12px}
+.back{margin-top:25px;width:100%}
+.preview{white-space:pre-wrap;line-height:1.8}
+footer{text-align:center;color:#9e8dbd;padding:25px;font-size:12px}
 </style>
 </head>
-
 <body>
 
-<!-- INTRODUCCIÓN -->
-<section id="intro" class="screen active">
- <div class="web"></div>
- <div class="intro-content">
-  <div class="logo">PARA MI<br>SUPERHÉROE<br>FAVORITO</div>
-  <div class="portal"></div>
-  <p class="subtitle">
-   Un viaje está a punto de comenzar...<br>
-   Hay universos llenos de sorpresas y uno de ellos fue creado especialmente para ti.
-  </p>
-  <button class="primary" onclick="startMission()">INICIAR AVENTURA ✦</button>
- </div>
+<section id="intro" class="portal">
+<h1>Para mi superhéroe favorito</h1>
+<p class="small">Una sorpresa de otra dimensión te está esperando.</p>
+<button onclick="welcome()">ATRAVESAR EL MULTIVERSO</button>
 </section>
 
-<!-- CONTRASEÑA -->
-<section id="password" class="screen">
- <div class="panel">
-  <div style="font-size:45px">🕷️</div>
-  <h1>ALTO, VIAJERO</h1>
-  <p>Alto, viajero del multiverso. Para acceder a esta sorpresa, introduce la contraseña.</p>
-  <button class="secondary" onclick="speak()">🔊 Escuchar mensaje</button>
-  <div class="dots" id="dots">
-   <span class="dot"></span><span class="dot"></span>
-   <span class="dot"></span><span class="dot"></span>
-  </div>
-  <div class="keypad">
-   <button class="key" onclick="press(1)">1</button>
-   <button class="key" onclick="press(2)">2</button>
-   <button class="key" onclick="press(3)">3</button>
-   <button class="key" onclick="press(4)">4</button>
-   <button class="key" onclick="press(5)">5</button>
-   <button class="key" onclick="press(6)">6</button>
-   <button class="key" onclick="press(7)">7</button>
-   <button class="key" onclick="press(8)">8</button>
-   <button class="key" onclick="press(9)">9</button>
-   <button class="key" onclick="clearCode()">⌫</button>
-   <button class="key" onclick="press(0)">0</button>
-   <button class="key" onclick="clearCode()">C</button>
-  </div>
-  <div class="message" id="message"></div>
- </div>
+<section id="password" class="portal hidden">
+<h1>Acceso dimensional</h1>
+<p id="welcomeText">Alto, viajero del multiverso. Para acceder a esta sorpresa, introduce la contraseña.</p>
+<input id="pass" type="password" inputmode="numeric" placeholder="Introduce tu contraseña" style="max-width:260px">
+<button onclick="login()">ENTRAR</button>
+<p id="error"></p>
 </section>
 
-<!-- PORTAL -->
-<section id="portal-screen" class="screen">
- <div class="web"></div>
- <div style="position:relative;z-index:2">
-  <h1>¡PORTAL ACTIVADO!</h1>
-  <div class="portal"></div>
-  <p>Has encontrado la entrada a una dimensión especial.</p>
-  <button class="primary" onclick="showScreen('explore')">ENTRAR AL MULTIVERSO ✦</button>
- </div>
+<section id="creator" class="panel hidden">
+<h1>Panel de creadora 💜</h1>
+<p class="small">Aquí puedes preparar y personalizar tus sorpresas.</p>
+<div class="card">
+<h2>Crear un regalo</h2>
+<label>Nombre del regalo</label>
+<input id="giftTitle" placeholder="Ej. Una carta para ti">
+<label>Tipo de regalo</label>
+<select id="giftType">
+<option value="letter">Carta</option>
+<option value="photo">Fotografía</option>
+<option value="music">Música</option>
+<option value="surprise">Sorpresa / Dedicatoria</option>
+</select>
+<label>Texto o dedicatoria</label>
+<textarea id="giftText" placeholder="Escribe aquí tu mensaje..."></textarea>
+<label>Fotografía (opcional)</label>
+<input id="giftImage" type="file" accept="image/*">
+<label>Enlace de música (opcional)</label>
+<input id="giftMusic" type="url" placeholder="https://...">
+<button onclick="saveGift()">GUARDAR REGALO</button>
+</div>
+<div class="card">
+<h2>Mis regalos</h2>
+<div id="editorList"></div>
+</div>
+<div class="card">
+<h2>Publicar mi sorpresa</h2>
+<p class="small">Prepara un archivo independiente para compartir. Contendrá tus regalos y no tendrá herramientas de edición.</p>
+<button onclick="exportGift()">PREPARAR REGALO PARA ÉL</button>
+<p id="exportMessage" class="small"></p>
+</div>
 </section>
 
-<!-- REGALOS -->
-<section id="explore" class="screen">
- <div class="header">
-  <div style="font-size:48px">🌌</div>
-  <h1>UNIVERSO DE SORPRESAS</h1>
-  <p>Has llegado hasta aquí. Ahora explora cada regalo y descubre lo que este universo guarda para ti.</p>
- </div>
-
- <div class="gifts">
-  <button class="gift" onclick="openGift('letter')">
-   <span class="emoji">💌</span>Una carta especial
-  </button>
-  <button class="gift" onclick="openGift('photos')">
-   <span class="emoji">📸</span>Recuerdos
-  </button>
-  <button class="gift" onclick="openGift('music')">
-   <span class="emoji">🎵</span>Una canción
-  </button>
-  <button class="gift" onclick="openGift('surprise')">
-   <span class="emoji">🎁</span>Una sorpresa
-  </button>
- </div>
- <footer>UNA AVENTURA A TRAVÉS DEL MULTIVERSO ❤️</footer>
+<section id="recipient" class="panel hidden">
+<h1>Tu multiverso te espera 🕷️</h1>
+<p class="small">Elige una sorpresa para descubrirla.</p>
+<div id="giftList"></div>
 </section>
 
-<!-- DETALLE DE CADA REGALO -->
-<section id="detail" class="screen">
- <div class="detail-card">
-  <div class="detail-emoji" id="detailEmoji">💌</div>
-  <h1 id="detailTitle">Una carta especial</h1>
-  <p id="detailText"></p>
-  <div id="extra"></div>
-  <div class="actions">
-   <button class="secondary" onclick="showScreen('explore')">← Volver a los regalos</button>
-   <button class="primary" onclick="nextGift()">Siguiente regalo →</button>
-  </div>
- </div>
+<section id="detail" class="panel hidden">
+<div class="card">
+<h1 id="detailTitle"></h1>
+<div id="detailContent" class="preview"></div>
+<button class="back" onclick="backToGifts()">VOLVER A LOS REGALOS</button>
+</div>
 </section>
+
+<footer>Una sorpresa creada especialmente para ti · Multiverso ❤️</footer>
 
 <script>
-let code="";
-const password="3010";
-let currentGift=0;
+let gifts=JSON.parse(localStorage.getItem("multiversoRegalos")||"[]");
+let editing=-1;
 
-const gifts=[
- {id:"letter",emoji:"💌",title:"Una carta especial",
- text:"¡Feliz cumpleaños! ❤️ Este pequeño universo fue creado para recordarte lo especial que eres. Que nunca te falten motivos para sonreír, sueños por cumplir y aventuras por vivir. Eres mi superhéroe favorito."},
- {id:"photos",emoji:"📸",title:"Nuestros recuerdos",
- text:"Aquí colocaremos nuestras fotografías favoritas y esos momentos que merecen quedarse para siempre. 📷"},
- {id:"music",emoji:"🎵",title:"Una canción para ti",
- text:"Aquí añadiremos tu canción favorita para que este regalo también tenga su propia banda sonora. 🎶"},
- {id:"surprise",emoji:"🎁",title:"Una sorpresa más",
- text:"Este es solo el comienzo. Todavía nos esperan muchas sorpresas en este multiverso. ❤️"}
-];
-
-function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
+function show(id){
+["intro","password","creator","recipient","detail"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-function sound(freq=500){
- try{
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.frequency.value=freq;
-  osc.type="sine";
-  gain.gain.setValueAtTime(.08,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+.12);
- }catch(e){}
+function speak(text){
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang="es-ES";
+msg.rate=.88;
+msg.pitch=.85;
+speechSynthesis.speak(msg);
+}
 }
 
-function startMission(){
- sound(650);
- showScreen("password");
- setTimeout(speak,700);
+function welcome(){
+let message="Alto, viajero del multiverso. Has llegado a una dimensión especial. Para descubrir esta sorpresa, introduce la contraseña.";
+document.getElementById("welcomeText").textContent=message;
+speak(message);
+setTimeout(()=>show("password"),3500);
 }
 
-function speak(){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(
- "Alto, viajero del multiverso... Has llegado a una dimensión especial. Para descubrir lo que se esconde aquí, demuestra que tienes la clave. Introduce la contraseña."
- );
- msg.lang="es-ES";
- msg.rate=.82;
- msg.pitch=.75;
- speechSynthesis.speak(msg);
+function login(){
+let p=document.getElementById("pass").value;
+if(p==="2001"){
+show("creator");renderEditor();
+}else if(p==="3010"){
+show("recipient");renderGifts();
+}else{
+document.getElementById("error").textContent="Clave incorrecta. Inténtalo nuevamente.";
+}
 }
 
-function press(n){
- if(code.length>=4)return;
- sound(350+n*45);
- code+=n;
- updateDots();
- if(code.length===4){
-  setTimeout(()=>{
-   if(code===password){
-    sound(850);
-    showScreen("portal-screen");
-   }else{
-    document.getElementById("message").textContent="Contraseña incorrecta. Inténtalo otra vez.";
-    sound(180);
-    code="";
-    updateDots();
-   }
-  },250);
- }
+function save(){
+localStorage.setItem("multiversoRegalos",JSON.stringify(gifts));
 }
 
-function clearCode(){
- sound(250);
- code="";
- document.getElementById("message").textContent="";
- updateDots();
+function saveGift(){
+let title=document.getElementById("giftTitle").value.trim();
+if(!title){alert("Escribe el nombre del regalo.");return;}
+let file=document.getElementById("giftImage").files[0];
+let finish=(image)=>{
+let item={
+title,
+type:document.getElementById("giftType").value,
+text:document.getElementById("giftText").value,
+music:document.getElementById("giftMusic").value,
+image:image||(editing>=0?gifts[editing].image:"")
+};
+if(editing>=0)gifts[editing]=item;
+else gifts.push(item);
+editing=-1;
+save();clearForm();renderEditor();
+};
+if(file){
+let reader=new FileReader();
+reader.onload=()=>finish(reader.result);
+reader.readAsDataURL(file);
+}else finish("");
 }
 
-function updateDots(){
- document.querySelectorAll(".dot").forEach((d,i)=>{
-  d.classList.toggle("filled",i<code.length);
- });
+function clearForm(){
+["giftTitle","giftText","giftMusic","giftImage"].forEach(id=>document.getElementById(id).value="");
 }
 
-function openGift(id){
- currentGift=gifts.findIndex(g=>g.id===id);
- const g=gifts[currentGift];
- document.getElementById("detailEmoji").textContent=g.emoji;
- document.getElementById("detailTitle").textContent=g.title;
- document.getElementById("detailText").textContent=g.text;
- document.getElementById("extra").innerHTML="";
- showScreen("detail");
- sound(650);
+function renderEditor(){
+let box=document.getElementById("editorList");
+box.innerHTML="";
+gifts.forEach((g,i)=>{
+let div=document.createElement("div");
+div.className="gift";
+let name=document.createElement("strong");
+name.textContent=g.title;
+let edit=document.createElement("button");
+edit.textContent="EDITAR";
+edit.onclick=()=>editGift(i);
+let del=document.createElement("button");
+del.textContent="ELIMINAR";
+del.onclick=()=>{if(confirm("¿Eliminar este regalo?")){gifts.splice(i,1);save();renderEditor();}};
+div.append(name,document.createElement("br"),edit,del);
+box.append(div);
+});
+if(!gifts.length)box.textContent="Todavía no has creado regalos.";
 }
 
-function nextGift(){
- currentGift=(currentGift+1)%gifts.length;
- const g=gifts[currentGift];
- document.getElementById("detailEmoji").textContent=g.emoji;
- document.getElementById("detailTitle").textContent=g.title;
- document.getElementById("detailText").textContent=g.text;
- document.getElementById("extra").innerHTML="";
- sound(700);
+function editGift(i){
+let g=gifts[i];editing=i;
+document.getElementById("giftTitle").value=g.title;
+document.getElementById("giftType").value=g.type;
+document.getElementById("giftText").value=g.text;
+document.getElementById("giftMusic").value=g.music||"";
+window.scrollTo(0,0);
+}
+
+function renderGifts(){
+let box=document.getElementById("giftList");box.innerHTML="";
+gifts.forEach((g,i)=>{
+let b=document.createElement("button");
+b.className="gift";b.style.width="100%";b.textContent="🎁 "+g.title;
+b.onclick=()=>openGift(i);
+box.append(b);
+});
+if(!gifts.length)box.textContent="Pronto habrá sorpresas aquí.";
+}
+
+function openGift(i){
+let g=gifts[i];
+document.getElementById("detailTitle").textContent=g.title;
+let content=document.getElementById("detailContent");
+content.innerHTML="";
+if(g.image){
+let img=document.createElement("img");img.src=g.image;content.append(img);
+}
+let p=document.createElement("p");p.textContent=g.text;content.append(p);
+if(g.music){
+let a=document.createElement("a");a.href=g.music;a.target="_blank";a.rel="noopener";a.textContent="🎵 ESCUCHAR / ABRIR CANCIÓN";a.style.color="#ff72d2";content.append(a);
+}
+show("detail");
+}
+function backToGifts(){show("recipient");renderGifts();}
+
+function exportGift(){
+let data=encodeURIComponent(JSON.stringify(gifts));
+let html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Para mi superhéroe favorito</title><style>
+body{margin:0;background:radial-gradient(circle,#41116e,#09051a 75%);color:white;font-family:Arial;text-align:center;padding:20px}
+h1{font-size:36px;text-shadow:0 0 15px #ff36bb}
+button{padding:15px;background:linear-gradient(90deg,#ff176b,#792cff,#168cff);color:white;border:0;border-radius:12px;margin:10px}
+.card{background:#17102d;border:1px solid #a64cff;border-radius:16px;padding:18px;margin:14px auto;max-width:650px}
+img{max-width:100%;border-radius:12px}.hidden{display:none}
+</style></head><body>
+<h1>Para mi superhéroe favorito 🕷️</h1>
+<div id="gate"><p>Alto, viajero del multiverso. Introduce la contraseña.</p><input id="pw" type="password" placeholder="Contraseña"><button onclick="enter()">ENTRAR</button><p id="err"></p></div>
+<div id="list" class="hidden"><h2>Tus sorpresas 💜</h2><div id="items"></div></div>
+<div id="detail" class="hidden"><div class="card"><h1 id="title"></h1><div id="content"></div><button onclick="back()">VOLVER A LOS REGALOS</button></div></div>
+<script>
+const gifts=JSON.parse(decodeURIComponent("${data}"));
+function enter(){if(document.getElementById('pw').value==='3010'){document.getElementById('gate').classList.add('hidden');document.getElementById('list').classList.remove('hidden');draw()}else document.getElementById('err').textContent='Contraseña incorrecta'}
+function draw(){let box=document.getElementById('items');box.innerHTML='';gifts.forEach((g,i)=>{let b=document.createElement('button');b.textContent='🎁 '+g.title;b.style.display='block';b.style.width='100%';b.onclick=()=>openGift(i);box.append(b)})}
+function openGift(i){let g=gifts[i];document.getElementById('title').textContent=g.title;let c=document.getElementById('content');c.innerHTML='';if(g.image){let im=document.createElement('img');im.src=g.image;c.append(im)}let p=document.createElement('p');p.textContent=g.text;c.append(p);if(g.music){let a=document.createElement('a');a.href=g.music;a.target='_blank';a.textContent='🎵 ESCUCHAR CANCIÓN';a.style.color='#ff72d2';c.append(a)}document.getElementById('list').classList.add('hidden');document.getElementById('detail').classList.remove('hidden')}
+function back(){document.getElementById('detail').classList.add('hidden');document.getElementById('list').classList.remove('hidden')}
+<\/script></body></html>`;
+let blob=new Blob([html],{type:"text/html"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");a.href=url;a.download="regalo-para-mi-superheroe.html";a.click();
+URL.revokeObjectURL(url);
+document.getElementById("exportMessage").textContent="Archivo preparado. Súbelo a GitHub con el nombre regalo.html para compartirlo.";
 }
 </script>
 </body>
