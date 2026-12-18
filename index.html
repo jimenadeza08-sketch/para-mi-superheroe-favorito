@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d25">
+<title>Para mi superhéroe favorito</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:#100d25;
+ overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+.screen{
+ min-height:100vh;
+ display:none;
+ padding:28px 18px;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+}
+.screen.active{display:flex}
+#intro{
+ background:radial-gradient(circle at 50% 45%,#48226f,#17102e 48%,#080817);
+ flex-direction:column;
+}
+.web{
+ position:absolute;inset:0;opacity:.22;
+ background:
+ repeating-radial-gradient(circle at 50% 50%,transparent 0 45px,#b9a5ff 46px 47px,transparent 48px 85px);
+ pointer-events:none;
+}
+.intro-content{position:relative;z-index:2;max-width:650px}
+.logo{
+ font-size:clamp(34px,9vw,65px);
+ font-weight:1000;
+ line-height:1.05;
+ text-transform:uppercase;
+ text-shadow:4px 4px #e52b56,-3px -3px #248bff;
+}
+.subtitle{color:#d9caff;line-height:1.7}
+.portal{
+ width:190px;height:240px;margin:28px auto;
+ border-radius:50%;
+ background:radial-gradient(ellipse,#fff 0%,#8e5cff 13%,#ed2867 35%,#277bff 55%,transparent 72%);
+ filter:drop-shadow(0 0 22px #a65cff);
+ animation:portal 3s ease-in-out infinite alternate;
+}
+@keyframes portal{
+ from{transform:scale(.92) rotate(-5deg)}
+ to{transform:scale(1.08) rotate(5deg)}
+}
+.primary{
+ border:0;border-radius:30px;padding:15px 28px;
+ color:white;font-weight:bold;
+ background:linear-gradient(100deg,#e72d58,#743ee8,#247ee9);
+ box-shadow:0 6px 25px #7b37df66;
+}
+.secondary{
+ border:1px solid #a88de8;background:#21183b;
+ color:white;border-radius:25px;padding:12px 20px;
+}
+#password{
+ flex-direction:column;
+ background:radial-gradient(circle at 50% 20%,#33215e,#100d25 65%);
+}
+.panel{
+ width:min(100%,390px);
+ padding:25px 20px;border:1px solid #7356a8;
+ background:#17132dcc;border-radius:24px;
+ box-shadow:0 0 35px #6737b555;
+ position:relative;z-index:2;
+}
+h1{font-size:clamp(27px,7vw,40px);margin:8px 0 14px}
+.dots{display:flex;justify-content:center;gap:14px;margin:25px}
+.dot{
+ width:17px;height:17px;border-radius:50%;
+ border:2px solid #bba6ff;
+}
+.dot.filled{background:#f13a72;box-shadow:0 0 12px #f13a72}
+.keypad{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;max-width:280px;margin:20px auto;
+}
+.key{
+ height:57px;border-radius:15px;
+ color:white;font-size:22px;font-weight:bold;
+ background:linear-gradient(145deg,#34255e,#19162e);
+ border:1px solid #8063b9;
+}
+.key:active{transform:scale(.94);background:#713baf}
+.message{min-height:25px;color:#ff91ad;font-size:14px}
+#portal-screen{
+ flex-direction:column;
+ background:radial-gradient(circle,#35205f,#090917);
+}
+#portal-screen .portal{width:230px;height:290px}
+#explore{
+ display:block;
+ background:linear-gradient(160deg,#17102d,#101b3b);
+ padding-top:45px;
+}
+.header{max-width:750px;margin:0 auto 30px}
+.header p{color:#d2c8ef;line-height:1.6}
+.gifts{
+ max-width:760px;margin:25px auto;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
+}
+.gift{
+ border:1px solid #7356a8;
+ border-radius:20px;padding:22px 12px;
+ background:linear-gradient(145deg,#30204f,#171a39);
+ color:white;min-height:155px;
+ box-shadow:0 8px 22px #0004;
+}
+.gift:active{transform:scale(.97)}
+.gift .emoji{font-size:42px;display:block;margin-bottom:12px}
+#detail{
+ flex-direction:column;
+ background:radial-gradient(circle at 50% 30%,#38205d,#100d25);
+}
+.detail-card{
+ max-width:600px;width:100%;padding:28px 22px;
+ background:#1c1735;border:1px solid #8062b4;
+ border-radius:24px;line-height:1.8;
+}
+.detail-emoji{font-size:70px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+footer{color:#a99bc9;font-size:12px;margin:35px 0 10px}
+</style>
+</head>
+
+<body>
+
+<!-- INTRODUCCIÓN -->
+<section id="intro" class="screen active">
+ <div class="web"></div>
+ <div class="intro-content">
+  <div class="logo">PARA MI<br>SUPERHÉROE<br>FAVORITO</div>
+  <div class="portal"></div>
+  <p class="subtitle">
+   Un viaje está a punto de comenzar...<br>
+   Hay universos llenos de sorpresas y uno de ellos fue creado especialmente para ti.
+  </p>
+  <button class="primary" onclick="startMission()">INICIAR AVENTURA ✦</button>
+ </div>
+</section>
+
+<!-- CONTRASEÑA -->
+<section id="password" class="screen">
+ <div class="panel">
+  <div style="font-size:45px">🕷️</div>
+  <h1>ALTO, VIAJERO</h1>
+  <p>Alto, viajero del multiverso. Para acceder a esta sorpresa, introduce la contraseña.</p>
+  <button class="secondary" onclick="speak()">🔊 Escuchar mensaje</button>
+  <div class="dots" id="dots">
+   <span class="dot"></span><span class="dot"></span>
+   <span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="keypad">
+   <button class="key" onclick="press(1)">1</button>
+   <button class="key" onclick="press(2)">2</button>
+   <button class="key" onclick="press(3)">3</button>
+   <button class="key" onclick="press(4)">4</button>
+   <button class="key" onclick="press(5)">5</button>
+   <button class="key" onclick="press(6)">6</button>
+   <button class="key" onclick="press(7)">7</button>
+   <button class="key" onclick="press(8)">8</button>
+   <button class="key" onclick="press(9)">9</button>
+   <button class="key" onclick="clearCode()">⌫</button>
+   <button class="key" onclick="press(0)">0</button>
+   <button class="key" onclick="clearCode()">C</button>
+  </div>
+  <div class="message" id="message"></div>
+ </div>
+</section>
+
+<!-- PORTAL -->
+<section id="portal-screen" class="screen">
+ <div class="web"></div>
+ <div style="position:relative;z-index:2">
+  <h1>¡PORTAL ACTIVADO!</h1>
+  <div class="portal"></div>
+  <p>Has encontrado la entrada a una dimensión especial.</p>
+  <button class="primary" onclick="showScreen('explore')">ENTRAR AL MULTIVERSO ✦</button>
+ </div>
+</section>
+
+<!-- REGALOS -->
+<section id="explore" class="screen">
+ <div class="header">
+  <div style="font-size:48px">🌌</div>
+  <h1>UNIVERSO DE SORPRESAS</h1>
+  <p>Has llegado hasta aquí. Ahora explora cada regalo y descubre lo que este universo guarda para ti.</p>
+ </div>
+
+ <div class="gifts">
+  <button class="gift" onclick="openGift('letter')">
+   <span class="emoji">💌</span>Una carta especial
+  </button>
+  <button class="gift" onclick="openGift('photos')">
+   <span class="emoji">📸</span>Recuerdos
+  </button>
+  <button class="gift" onclick="openGift('music')">
+   <span class="emoji">🎵</span>Una canción
+  </button>
+  <button class="gift" onclick="openGift('surprise')">
+   <span class="emoji">🎁</span>Una sorpresa
+  </button>
+ </div>
+ <footer>UNA AVENTURA A TRAVÉS DEL MULTIVERSO ❤️</footer>
+</section>
+
+<!-- DETALLE DE CADA REGALO -->
+<section id="detail" class="screen">
+ <div class="detail-card">
+  <div class="detail-emoji" id="detailEmoji">💌</div>
+  <h1 id="detailTitle">Una carta especial</h1>
+  <p id="detailText"></p>
+  <div id="extra"></div>
+  <div class="actions">
+   <button class="secondary" onclick="showScreen('explore')">← Volver a los regalos</button>
+   <button class="primary" onclick="nextGift()">Siguiente regalo →</button>
+  </div>
+ </div>
+</section>
+
+<script>
+let code="";
+const password="3010";
+let currentGift=0;
+
+const gifts=[
+ {id:"letter",emoji:"💌",title:"Una carta especial",
+ text:"¡Feliz cumpleaños! ❤️ Este pequeño universo fue creado para recordarte lo especial que eres. Que nunca te falten motivos para sonreír, sueños por cumplir y aventuras por vivir. Eres mi superhéroe favorito."},
+ {id:"photos",emoji:"📸",title:"Nuestros recuerdos",
+ text:"Aquí colocaremos nuestras fotografías favoritas y esos momentos que merecen quedarse para siempre. 📷"},
+ {id:"music",emoji:"🎵",title:"Una canción para ti",
+ text:"Aquí añadiremos tu canción favorita para que este regalo también tenga su propia banda sonora. 🎶"},
+ {id:"surprise",emoji:"🎁",title:"Una sorpresa más",
+ text:"Este es solo el comienzo. Todavía nos esperan muchas sorpresas en este multiverso. ❤️"}
+];
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function sound(freq=500){
+ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.frequency.value=freq;
+  osc.type="sine";
+  gain.gain.setValueAtTime(.08,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.12);
+ }catch(e){}
+}
+
+function startMission(){
+ sound(650);
+ showScreen("password");
+ setTimeout(speak,700);
+}
+
+function speak(){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(
+ "Alto, viajero del multiverso... Has llegado a una dimensión especial. Para descubrir lo que se esconde aquí, demuestra que tienes la clave. Introduce la contraseña."
+ );
+ msg.lang="es-ES";
+ msg.rate=.82;
+ msg.pitch=.75;
+ speechSynthesis.speak(msg);
+}
+
+function press(n){
+ if(code.length>=4)return;
+ sound(350+n*45);
+ code+=n;
+ updateDots();
+ if(code.length===4){
+  setTimeout(()=>{
+   if(code===password){
+    sound(850);
+    showScreen("portal-screen");
+   }else{
+    document.getElementById("message").textContent="Contraseña incorrecta. Inténtalo otra vez.";
+    sound(180);
+    code="";
+    updateDots();
+   }
+  },250);
+ }
+}
+
+function clearCode(){
+ sound(250);
+ code="";
+ document.getElementById("message").textContent="";
+ updateDots();
+}
+
+function updateDots(){
+ document.querySelectorAll(".dot").forEach((d,i)=>{
+  d.classList.toggle("filled",i<code.length);
+ });
+}
+
+function openGift(id){
+ currentGift=gifts.findIndex(g=>g.id===id);
+ const g=gifts[currentGift];
+ document.getElementById("detailEmoji").textContent=g.emoji;
+ document.getElementById("detailTitle").textContent=g.title;
+ document.getElementById("detailText").textContent=g.text;
+ document.getElementById("extra").innerHTML="";
+ showScreen("detail");
+ sound(650);
+}
+
+function nextGift(){
+ currentGift=(currentGift+1)%gifts.length;
+ const g=gifts[currentGift];
+ document.getElementById("detailEmoji").textContent=g.emoji;
+ document.getElementById("detailTitle").textContent=g.title;
+ document.getElementById("detailText").textContent=g.text;
+ document.getElementById("extra").innerHTML="";
+ sound(700);
+}
+</script>
+</body>
+</html>
