@@ -526,19 +526,44 @@ function esc(s){
  return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function attr(s){return esc(s).replace(/`/g,"&#96;")}
+
 function exportGift(){
- saveData();
- const source=document.documentElement.outerHTML;
- const embedded=JSON.stringify(data).replace(/</g,"\\u003c");
- const output=source.replace("const EMBEDDED_DATA=null;","const EMBEDDED_DATA="+embedded+";");
- const blob=new Blob([output],{type:"text/html;charset=utf-8"});
- const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="regalo-para-mi-superheroe.html";
- a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  saveData();
+
+  const embedded = JSON.stringify(data).replace(/</g,"\\u003c");
+
+  let source = document.documentElement.outerHTML;
+
+  source = source.replace(
+    "const EMBEDDED_DATA=null;",
+    "const EMBEDDED_DATA=" + embedded + ";"
+  );
+
+  source = source.replace(
+    '<section id="welcome" class="hero">',
+    '<section id="welcome" class="hero">'
+  );
+
+  source = source.replace(
+    '<section id="creator" class="hidden">',
+    '<section id="creator" class="hidden">'
+  );
+
+  const blob = new Blob(
+    [source],
+    {type:"text/html;charset=utf-8"}
+  );
+
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+
+  a.href = url;
+  a.download = "regalo-para-mi-superheroe.html";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-updateMusic();
-</script>
-</body>
-</html>
+
